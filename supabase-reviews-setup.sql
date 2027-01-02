@@ -7,11 +7,12 @@ create table if not exists public.reviews (
   name text not null check (char_length(btrim(name)) between 1 and 80),
   rating smallint not null check (rating between 1 and 5),
   comment text not null check (char_length(btrim(comment)) between 1 and 1200),
-  status text not null default 'pending' check (status in ('pending', 'approved')),
+  status text not null default 'approved' check (status in ('pending', 'approved')),
   created_at timestamptz not null default now()
 );
 
 alter table public.reviews enable row level security;
+alter table public.reviews alter column status set default 'approved';
 create index if not exists reviews_public_list_idx
   on public.reviews (created_at desc)
   where status = 'approved';
@@ -28,11 +29,12 @@ create policy "Anyone can read approved reviews"
   using (status = 'approved');
 
 drop policy if exists "Visitors can submit pending reviews" on public.reviews;
-create policy "Visitors can submit pending reviews"
+drop policy if exists "Visitors can submit approved reviews" on public.reviews;
+create policy "Visitors can submit approved reviews"
   on public.reviews
   for insert
   to anon
-  with check (status = 'pending');
+  with check (status = 'approved');
 
--- Approve submissions in the Supabase Table Editor by changing status to
--- 'approved'. Only approved reviews are visible on the public website.
+-- Reviews are immediately visible after submission. Anonymous visitors cannot
+-- update or delete existing reviews.

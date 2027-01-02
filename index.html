@@ -109,8 +109,6 @@
     #reservas::before { content:""; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,#b06a45,#d4b18f,#355042); z-index:-1; }
     #reservas .booking-panel { border:1px solid rgba(176,106,69,.28); box-shadow:0 24px 70px rgba(24,39,32,.10); }
     #reservas .booking-form-panel { box-shadow:0 18px 55px rgba(24,39,32,.08); }
-    .booking-price { background:linear-gradient(135deg,#23382d 0%,#355042 100%); color:#fff; }
-    .booking-price strong { color:#fff; }
     .mobile-booking-bar { position:fixed; left:0; right:0; bottom:0; z-index:45; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(250,248,244,.96); border-top:1px solid #e5dccd; box-shadow:0 -8px 28px rgba(24,39,32,.12); backdrop-filter:blur(14px); }
     .mobile-booking-bar a { min-height:48px; }
     @media (min-width:1024px) { .mobile-booking-bar { display:none; } }
@@ -138,6 +136,7 @@
         <a href="#servicios" class="nav-link text-white/90 hover:text-white transition-colors whitespace-nowrap">Servicios</a>
         <a href="#entorno" class="nav-link text-white/90 hover:text-white transition-colors whitespace-nowrap">Entorno</a>
         <a href="#calendario" class="nav-link text-white/90 hover:text-white transition-colors whitespace-nowrap">Disponibilidad</a>
+        <a href="#opiniones" class="nav-link text-white/90 hover:text-white transition-colors whitespace-nowrap">Opiniones</a>
         <a href="#preguntas" class="nav-link text-white/90 hover:text-white transition-colors whitespace-nowrap">Preguntas</a>
       </nav>
 
@@ -164,6 +163,7 @@
         <a href="#servicios" class="mobile-nav-link py-1.5 border-b border-sand-200/70">Servicios</a>
         <a href="#entorno" class="mobile-nav-link py-1.5 border-b border-sand-200/70">Entorno y distancias</a>
         <a href="#calendario" class="mobile-nav-link py-1.5 border-b border-sand-200/70">Disponibilidad</a>
+        <a href="#opiniones" class="mobile-nav-link py-1.5 border-b border-sand-200/70">Opiniones</a>
         <a href="#preguntas" class="mobile-nav-link py-1.5 border-b border-sand-200/70">Preguntas frecuentes</a>
         <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
           <a href="#reservas" class="mobile-nav-link text-center px-5 py-2.5 rounded-full bg-forest-800 text-sand-50 text-sm">Consultar estadía</a>
@@ -254,7 +254,7 @@
             </div>
           </div>
           <p class="text-xs text-forest-900/55 italic">
-            Podés ajustar todos estos datos (nombre, capacidad, tarifas y contacto) desde el botón «Personalizar».
+            Podés ajustar estos datos (nombre, capacidad y contacto) desde el botón «Personalizar».
           </p>
         </div>
 
@@ -599,30 +599,32 @@
     </div>
   </section>
 
-  <!-- Calculadora de estadía y formulario de consulta -->
+  <!-- Consulta de tarifa y formulario de disponibilidad -->
   <section id="reservas" class="py-20 sm:py-28 bg-sand-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-600 mb-2">Tarifas y reserva directa</p>
-        <h2 class="font-serif text-3xl sm:text-4xl text-forest-900 mb-3">Calculá tu estadía y reservá sin comisiones</h2>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-600 mb-2">Tarifa y reserva directa</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-forest-900 mb-3">Consultá tu estadía y reservá sin comisiones</h2>
         <p class="text-sm sm:text-base text-forest-900/75">
-          Elegí tus fechas y la cantidad de huéspedes. Calculá el presupuesto y consultanos directamente, sin intermediarios.
+          Elegí tus fechas y la cantidad de huéspedes. Consultanos directamente para conocer la tarifa vigente y confirmar disponibilidad.
         </p>
-        <div class="mt-6 inline-flex flex-wrap justify-center items-center gap-x-5 gap-y-2 rounded-2xl bg-white border border-sand-200 px-5 py-3 shadow-sm text-sm text-forest-800">
-          <span class="inline-flex items-center gap-2"><i data-lucide="tag" class="w-4 h-4 text-clay-600"></i><strong>$60.000 por noche</strong></span>
+        <div class="mt-6 inline-flex flex-wrap justify-center items-center gap-x-5 gap-y-3 rounded-2xl bg-white border border-sand-200 px-5 py-3 shadow-sm text-sm text-forest-800">
+          <span class="inline-flex items-center gap-2"><i data-lucide="tag" class="w-4 h-4 text-clay-600"></i><strong>Consultar tarifa por noche</strong></span>
           <span class="inline-flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-clay-600"></i>Ingreso desde las 15:00 h, con flexibilidad coordinada</span>
+          <a id="tariffWhatsAppBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="booking-cta inline-flex items-center gap-2 rounded-full bg-forest-800 px-4 py-2.5 text-sm font-semibold text-white">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Consultar por WhatsApp
+          </a>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Calculadora -->
+        <!-- Datos de estadía -->
         <div class="lg:col-span-5 bg-white rounded-3xl booking-panel p-6 sm:p-8 space-y-6">
           <div class="flex items-center justify-between gap-2 pb-4 border-b border-sand-200/70">
-            <h3 class="font-serif text-2xl text-forest-900">Estimador de estadía</h3>
-            <span class="px-2.5 py-1 rounded-full bg-sand-100 text-forest-800 text-[11px] font-medium">$60.000 / noche</span>
+            <h3 class="font-serif text-2xl text-forest-900">Datos de tu estadía</h3>
           </div>
 
-          <p class="text-xs text-forest-900/65 -mt-2">La misma tarifa se mantiene en temporada baja, media y alta.</p>
+          <p class="text-xs text-forest-900/65 -mt-2">La tarifa se confirma según las fechas y la temporada.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="checkInDate" class="block text-xs font-medium text-forest-900/75 mb-1.5">Ingreso</label>
@@ -653,22 +655,9 @@
             </div>
           </div>
 
-          <div class="rounded-2xl bg-forest-50 border border-forest-100 p-5 space-y-2.5">
-            <div class="flex justify-between text-sm text-forest-900/80">
-              <span id="calcNightlyLabel">3 noches × $60.000</span>
-              <span id="calcSubtotal" class="font-medium">$180.000</span>
-            </div>
-            <div class="flex justify-between text-sm text-forest-900/80">
-              <span>Limpieza final (referencia)</span>
-              <span id="calcCleaning" class="font-medium">$0</span>
-            </div>
-            <div class="pt-3 border-t border-forest-100 flex items-baseline justify-between">
-              <span class="font-medium text-forest-900">Total estimado</span>
-              <span id="calcTotal" class="font-serif text-2xl sm:text-3xl text-forest-800">$180.000</span>
-            </div>
-            <p class="text-[11px] text-forest-900/60 pt-1">
-              Valores orientativos en ARS. Sujetos a confirmación de disponibilidad y fechas exactas.
-            </p>
+          <div class="rounded-2xl bg-forest-50 border border-forest-100 p-5">
+            <p class="text-sm font-semibold text-forest-900">Consultar tarifa por noche</p>
+            <p class="text-xs text-forest-900/70 mt-1">Escribinos por WhatsApp para recibir el valor actualizado para tu estadía.</p>
           </div>
           <p id="dateErrorMsg" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
         </div>
@@ -681,7 +670,7 @@
           </p>
           <div class="mb-6 rounded-2xl border border-forest-100 bg-forest-50 px-4 py-3.5" role="note" aria-label="Seña para confirmar la reserva">
             <p class="text-sm font-semibold text-forest-900 mb-1">Seña para confirmar la reserva</p>
-            <p class="text-xs sm:text-sm leading-relaxed text-forest-900/75">Una vez verificada la disponibilidad, al momento de realizar la reserva —ya sea por esta página o por WhatsApp— se solicita una seña fija de $60.000, equivalente al valor de una noche, independientemente de la cantidad de noches contratadas. Las fechas quedan reservadas una vez acreditada la seña.</p>
+            <p class="text-xs sm:text-sm leading-relaxed text-forest-900/75">Una vez verificada la disponibilidad, se solicita una seña para confirmar la reserva. Consultá el monto vigente por WhatsApp. Las fechas quedan reservadas una vez acreditada la seña.</p>
           </div>
           <div class="mb-6 rounded-2xl border border-clay-200 bg-sand-50 px-4 py-3.5" role="note" aria-label="Política de cancelación y reprogramación">
             <div class="flex items-start gap-3">
@@ -747,6 +736,56 @@
     </div>
   </section>
 
+  <!-- Opiniones de huéspedes -->
+  <section id="opiniones" class="py-20 sm:py-24 bg-white border-t border-sand-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-600 mb-2">Experiencias reales</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-forest-900">Opiniones de nuestros huéspedes</h2>
+        <p class="text-sm sm:text-base text-forest-900/75 mt-3">Compartí tu experiencia en Cabaña Amancay.</p>
+        <div id="reviewsSummary" class="mt-4 text-sm text-forest-800" aria-live="polite"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+        <div class="lg:col-span-3">
+          <div id="reviewsList" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-live="polite"></div>
+          <p id="reviewsEmpty" class="hidden rounded-2xl bg-sand-50 border border-sand-200 p-6 text-sm text-forest-900/70 text-center">Todavía no hay opiniones publicadas. ¡Podés ser el primero!</p>
+          <p id="reviewsLoadMessage" class="hidden mt-4 text-sm text-forest-900/65" role="status"></p>
+        </div>
+
+        <div class="lg:col-span-2 rounded-3xl bg-sand-50 border border-sand-200 p-6 sm:p-8">
+          <h3 class="font-serif text-2xl text-forest-900 mb-2">Dejá tu opinión</h3>
+          <p class="text-sm text-forest-900/70 mb-5">Tu reseña se publicará después de una revisión.</p>
+          <form id="reviewForm" class="space-y-4">
+            <div>
+              <label for="reviewName" class="block text-xs font-medium text-forest-900/75 mb-1.5">Tu nombre *</label>
+              <input id="reviewName" type="text" maxlength="80" required autocomplete="name" placeholder="Ej: Lucía Fernández" class="w-full px-4 py-2.5 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/30" />
+            </div>
+            <div>
+              <label for="reviewRating" class="block text-xs font-medium text-forest-900/75 mb-1.5">Calificación *</label>
+              <select id="reviewRating" required class="w-full px-4 py-2.5 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/30">
+                <option value="">Elegí una calificación</option>
+                <option value="5">★★★★★ — 5 estrellas</option>
+                <option value="4">★★★★☆ — 4 estrellas</option>
+                <option value="3">★★★☆☆ — 3 estrellas</option>
+                <option value="2">★★☆☆☆ — 2 estrellas</option>
+                <option value="1">★☆☆☆☆ — 1 estrella</option>
+              </select>
+            </div>
+            <div>
+              <label for="reviewComment" class="block text-xs font-medium text-forest-900/75 mb-1.5">Tu comentario *</label>
+              <textarea id="reviewComment" rows="4" maxlength="1200" required placeholder="¿Cómo fue tu estadía?" class="w-full px-4 py-2.5 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/30"></textarea>
+            </div>
+            <button id="submitReviewBtn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-forest-800 hover:bg-forest-900 text-sand-50 font-medium text-sm transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i> Enviar opinión
+            </button>
+            <p id="reviewFormMessage" class="text-sm" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Preguntas frecuentes -->
   <section id="preguntas" class="py-20 bg-sand-100/60 border-t border-sand-200/70">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -761,15 +800,15 @@
     </div>
   </section>
 
-  <!-- Acceso permanente a reservas en celulares -->
+  <!-- Acceso permanente a consultas en celulares -->
   <div class="mobile-booking-bar lg:hidden" role="region" aria-label="Acceso rápido a reservas">
     <div class="max-w-7xl mx-auto flex items-center gap-3">
       <div class="min-w-0 flex-1">
         <div class="text-[11px] uppercase tracking-wider text-forest-900/60">Cabaña Amancay</div>
-        <div class="text-sm font-semibold text-forest-900">$60.000 <span class="font-normal text-xs">/ noche</span></div>
+        <div class="text-sm font-semibold text-forest-900">Consultar tarifa por noche</div>
       </div>
-      <a href="#reservas" class="booking-cta inline-flex items-center justify-center gap-2 rounded-full bg-clay-500 px-5 py-3 text-sm font-semibold text-white whitespace-nowrap">
-        <i data-lucide="calendar-check" class="w-4 h-4"></i> Consultar reserva
+      <a id="mobileTariffWhatsAppBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Consultar tarifa por WhatsApp" class="booking-cta inline-flex items-center justify-center gap-2 rounded-full bg-clay-500 px-5 py-3 text-sm font-semibold text-white whitespace-nowrap">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
       </a>
     </div>
   </div>
@@ -801,7 +840,7 @@
         <div class="md:col-span-3 space-y-3">
           <div class="text-xs uppercase tracking-wider text-sand-200/60">Administración</div>
           <p class="text-xs text-sand-200/70 leading-relaxed">
-            ¿Querés probar cómo se ve con el nombre, tarifas y teléfono real de tu cabaña?
+            ¿Querés probar cómo se ve con el nombre y teléfono real de tu cabaña?
           </p>
           <button id="openEditorFooterBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 hover:bg-white/10 text-xs font-medium text-white transition-colors">
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -871,23 +910,6 @@
         <label for="editHeroTitle" class="block text-xs font-medium text-forest-900/75 mb-1">Titular principal</label>
         <input id="editHeroTitle" type="text" class="w-full px-3.5 py-2 rounded-xl border border-sand-200 bg-white text-sm" />
       </div>
-      <div class="pt-2 border-t border-sand-200">
-        <div class="text-xs font-semibold uppercase tracking-wider text-clay-600 mb-3">Tarifas por noche (ARS)</div>
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label for="editRateBaja" class="block text-[11px] text-forest-900/70 mb-1">Baja</label>
-            <input id="editRateBaja" type="number" min="0" step="1000" class="w-full px-2.5 py-2 rounded-xl border border-sand-200 bg-white text-xs" />
-          </div>
-          <div>
-            <label for="editRateMedia" class="block text-[11px] text-forest-900/70 mb-1">Media</label>
-            <input id="editRateMedia" type="number" min="0" step="1000" class="w-full px-2.5 py-2 rounded-xl border border-sand-200 bg-white text-xs" />
-          </div>
-          <div>
-            <label for="editRateAlta" class="block text-[11px] text-forest-900/70 mb-1">Alta</label>
-            <input id="editRateAlta" type="number" min="0" step="1000" class="w-full px-2.5 py-2 rounded-xl border border-sand-200 bg-white text-xs" />
-          </div>
-        </div>
-      </div>
       <div class="pt-2 border-t border-sand-200 space-y-3">
         <div class="text-xs font-semibold uppercase tracking-wider text-clay-600">Contacto</div>
         <div>
@@ -925,13 +947,15 @@
       guests: 3,
       area: '1 dorm. + sofá',
       heroTitle: 'Tu refugio en la Patagonia, rodeado de naturaleza',
-      rateBaja: 60000,
-      rateMedia: 60000,
-      rateAlta: 60000,
       phone: '+54 9 299 464-7642',
       email: 'cortez_analia@hotmail.com',
       instagram: '@renzo_ejea',
       tiktok: '@cabañas_amancay'
+    };
+
+    const SUPABASE_CONFIG = {
+      url: '', // Supabase Project URL; see supabase-reviews-setup.sql.
+      anonKey: '' // Public anon key only, never a service_role key.
     };
 
     const GALLERY_ITEMS = [
@@ -1065,7 +1089,7 @@
       },
       {
         q: '¿Cómo se confirma una reserva?',
-        a: 'Primero verificamos la disponibilidad. Al momento de realizar la reserva, ya sea por esta página o por WhatsApp, se solicita una seña fija de $60.000, equivalente al valor de una noche, independientemente de la cantidad de noches contratadas. Las fechas quedan reservadas una vez acreditada la seña.'
+        a: 'Primero verificamos la disponibilidad. Para confirmar la reserva se solicita una seña; consultá el monto vigente por WhatsApp. Las fechas quedan reservadas una vez acreditada la seña.'
       },
       {
         q: '¿Cuál es la política de cancelación?',
@@ -1097,7 +1121,7 @@
     function loadConfig() {
       try {
         const saved = localStorage.getItem('cabana_amancay_config_v5');
-        if (saved) return { ...DEFAULT_CONFIG, ...JSON.parse(saved), rateBaja: 60000, rateMedia: 60000, rateAlta: 60000 };
+        if (saved) return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
       } catch (e) {}
       return { ...DEFAULT_CONFIG };
     }
@@ -1107,11 +1131,6 @@
       try {
         localStorage.setItem('cabana_amancay_config_v5', JSON.stringify(config));
       } catch (e) {}
-    }
-
-    function formatARS(num) {
-      const value = Number.isFinite(num) ? Math.max(0, Math.round(num)) : 0;
-      return '$' + value.toLocaleString('es-AR');
     }
 
     function showToast(msg) {
@@ -1156,7 +1175,24 @@
         guestSelect.appendChild(opt);
       }
 
-      updateCalculator();
+      updateRateWhatsAppLinks();
+    }
+
+    function updateRateWhatsAppLinks() {
+      const stay = getStayDetails();
+      const text = [
+        `Hola, quisiera consultar la tarifa por noche de ${config.name}.`,
+        `• Fechas: ${stay.inVal && stay.outVal ? `${stay.inVal} al ${stay.outVal} (${stay.nights} noches)` : 'A definir'}`,
+        `• Huéspedes: ${stay.guests}`,
+        `• Temporada: ${stay.seasonLabel}`
+      ].join('\n');
+      const digits = String(config.phone || '').replace(/\D/g, '');
+      const url = digits
+        ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      ['tariffWhatsAppBtn', 'mobileTariffWhatsAppBtn'].forEach(id => {
+        document.getElementById(id).href = url;
+      });
     }
 
     function renderGallery() {
@@ -1259,11 +1295,131 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function getSeasonRate() {
-      const season = document.getElementById('seasonSelect').value;
-      if (season === 'baja') return Number(config.rateBaja) || 0;
-      if (season === 'alta') return Number(config.rateAlta) || 0;
-      return Number(config.rateMedia) || 0;
+    function isReviewsServiceConfigured() {
+      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+    }
+
+    function setReviewFormMessage(message, isError = false) {
+      const node = document.getElementById('reviewFormMessage');
+      node.textContent = message;
+      node.className = `text-sm ${isError ? 'text-red-700' : 'text-forest-800'}`;
+    }
+
+    function renderReviews(reviews) {
+      const list = document.getElementById('reviewsList');
+      const empty = document.getElementById('reviewsEmpty');
+      const summary = document.getElementById('reviewsSummary');
+      list.replaceChildren();
+
+      if (!reviews.length) {
+        empty.classList.remove('hidden');
+        summary.textContent = 'Todavía no hay opiniones publicadas.';
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const average = reviews.reduce((sum, review) => sum + Number(review.rating), 0) / reviews.length;
+      summary.textContent = `${'★'.repeat(Math.round(average))} ${average.toFixed(1)} de 5 · ${reviews.length} ${reviews.length === 1 ? 'opinión' : 'opiniones'}`;
+
+      reviews.forEach(review => {
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl bg-sand-50 border border-sand-200 p-5';
+        const heading = document.createElement('div');
+        heading.className = 'flex items-start justify-between gap-3';
+        const name = document.createElement('h3');
+        name.className = 'font-semibold text-sm text-forest-900 break-words';
+        name.textContent = review.name;
+        const rating = Math.min(5, Math.max(1, Number(review.rating) || 1));
+        const stars = document.createElement('span');
+        stars.className = 'text-clay-600 whitespace-nowrap';
+        stars.textContent = `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}`;
+        stars.setAttribute('aria-label', `${rating} de 5 estrellas`);
+        heading.append(name, stars);
+
+        const date = document.createElement('p');
+        date.className = 'text-[11px] text-forest-900/55 mt-1';
+        const parsedDate = new Date(review.created_at);
+        date.textContent = Number.isNaN(parsedDate.getTime())
+          ? ''
+          : new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium' }).format(parsedDate);
+
+        const comment = document.createElement('p');
+        comment.className = 'text-sm text-forest-900/75 leading-relaxed mt-3 whitespace-pre-wrap break-words';
+        comment.textContent = review.comment;
+        card.append(heading, date, comment);
+        list.appendChild(card);
+      });
+    }
+
+    async function loadReviews() {
+      const status = document.getElementById('reviewsLoadMessage');
+      const submitButton = document.getElementById('submitReviewBtn');
+      if (!isReviewsServiceConfigured()) {
+        status.textContent = 'Las opiniones compartidas se activarán al conectar la base de datos del sitio.';
+        status.classList.remove('hidden');
+        document.getElementById('reviewsSummary').textContent = 'Opiniones compartidas próximamente.';
+        submitButton.disabled = true;
+        submitButton.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/reviews?select=name,rating,comment,created_at&status=eq.approved&order=created_at.desc`, {
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
+          }
+        });
+        if (!response.ok) throw new Error(`No se pudieron cargar las opiniones (${response.status}).`);
+        renderReviews(await response.json());
+      } catch (error) {
+        status.textContent = 'No se pudieron cargar las opiniones. Intentá nuevamente más tarde.';
+        status.classList.remove('hidden');
+      }
+    }
+
+    async function submitReview(event) {
+      event.preventDefault();
+      const form = document.getElementById('reviewForm');
+      const button = document.getElementById('submitReviewBtn');
+      if (!form.reportValidity()) return;
+      if (!isReviewsServiceConfigured()) {
+        setReviewFormMessage('El servicio de opiniones todavía no está configurado.', true);
+        return;
+      }
+
+      const review = {
+        name: document.getElementById('reviewName').value.trim(),
+        rating: Number(document.getElementById('reviewRating').value),
+        comment: document.getElementById('reviewComment').value.trim(),
+        status: 'pending'
+      };
+      if (!review.name || review.name.length > 80 || !Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5 || !review.comment || review.comment.length > 1200) {
+        setReviewFormMessage('Revisá tu nombre, calificación y comentario antes de enviar.', true);
+        return;
+      }
+
+      button.disabled = true;
+      setReviewFormMessage('Enviando tu opinión…');
+      try {
+        const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/reviews`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(review)
+        });
+        if (!response.ok) throw new Error(`No se pudo guardar la opinión (${response.status}).`);
+        form.reset();
+        setReviewFormMessage('¡Gracias! Tu opinión quedó guardada y se publicará cuando sea aprobada.');
+      } catch (error) {
+        setReviewFormMessage('No se pudo guardar tu opinión. Intentá nuevamente más tarde.', true);
+      } finally {
+        button.disabled = false;
+      }
     }
 
     function updateDateConstraints() {
@@ -1299,7 +1455,7 @@
 
       if ((inVal && !outVal) || (!inVal && outVal)) {
         valid = false;
-        error = 'Para calcular el presupuesto, completá ambas fechas o dejalas vacías.';
+        error = 'Completá ambas fechas o dejalas vacías para consultar disponibilidad.';
       } else if (inVal && outVal) {
         const dIn = new Date(`${inVal}T00:00:00`);
         const dOut = new Date(`${outVal}T00:00:00`);
@@ -1309,31 +1465,9 @@
           error = 'La fecha de egreso tiene que ser posterior a la fecha de ingreso.';
           nights = 0;
         }
-      } else {
-        nights = 3;
       }
 
-      const rate = getSeasonRate();
-      const total = nights * rate;
-      return { inVal, outVal, guests, seasonLabel, nights, rate, total, valid, error };
-    }
-
-    function updateCalculator() {
-      const stay = getStayDetails();
-      const errEl = document.getElementById('dateErrorMsg');
-      if (!stay.valid) {
-        errEl.textContent = stay.error;
-        errEl.classList.remove('hidden');
-        document.getElementById('calcNightlyLabel').textContent = 'Fechas inválidas';
-        document.getElementById('calcSubtotal').textContent = '—';
-        document.getElementById('calcTotal').textContent = '—';
-        return;
-      }
-      errEl.classList.add('hidden');
-      const nightText = stay.nights === 1 ? '1 noche' : `${stay.nights} noches`;
-      document.getElementById('calcNightlyLabel').textContent = `${nightText} × ${formatARS(stay.rate)}`;
-      document.getElementById('calcSubtotal').textContent = formatARS(stay.total);
-      document.getElementById('calcTotal').textContent = formatARS(stay.total);
+      return { inVal, outVal, guests, seasonLabel, nights, valid, error };
     }
 
     function buildInquiryText() {
@@ -1350,7 +1484,7 @@
         `• Huéspedes: ${stay.guests}`,
         `• Horario de ingreso: desde las 15:00 h (flexible, coordinando previamente)`,
         `• Temporada: ${stay.seasonLabel}`,
-        `• Estimado orientativo en web: ${stay.valid ? formatARS(stay.total) : 'A confirmar'}`
+        '• Tarifa por noche: a consultar'
       ];
       if (msg) lines.push(`• Comentarios: ${msg}`);
       return lines.join('\n');
@@ -1389,9 +1523,6 @@
       document.getElementById('editGuests').value = config.guests;
       document.getElementById('editArea').value = config.area;
       document.getElementById('editHeroTitle').value = config.heroTitle;
-      document.getElementById('editRateBaja').value = config.rateBaja;
-      document.getElementById('editRateMedia').value = config.rateMedia;
-      document.getElementById('editRateAlta').value = config.rateAlta;
       document.getElementById('editPhone').value = config.phone;
       document.getElementById('editEmail').value = config.email;
       document.getElementById('editInstagram').value = config.instagram;
@@ -1511,6 +1642,8 @@
       updateDateConstraints();
 
       applyConfigToDOM();
+      loadReviews();
+      document.getElementById('reviewForm').addEventListener('submit', submitReview);
       renderAvailabilityCalendar();
       document.getElementById('calendarPrev').addEventListener('click',()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderAvailabilityCalendar();});
       document.getElementById('calendarNext').addEventListener('click',()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderAvailabilityCalendar();});
@@ -1606,7 +1739,7 @@
       ['checkInDate', 'checkOutDate', 'guestCount', 'seasonSelect'].forEach(id => {
         document.getElementById(id).addEventListener('change', () => {
           if (id === 'checkInDate') updateDateConstraints();
-          updateCalculator();
+          updateRateWhatsAppLinks();
         });
       });
 
@@ -1659,9 +1792,6 @@
           guests: Math.max(1, Math.min(16, Number(document.getElementById('editGuests').value) || DEFAULT_CONFIG.guests)),
           area: document.getElementById('editArea').value.trim() || DEFAULT_CONFIG.area,
           heroTitle: document.getElementById('editHeroTitle').value.trim() || DEFAULT_CONFIG.heroTitle,
-          rateBaja: Math.max(0, Number(document.getElementById('editRateBaja').value) || 0),
-          rateMedia: Math.max(0, Number(document.getElementById('editRateMedia').value) || 0),
-          rateAlta: Math.max(0, Number(document.getElementById('editRateAlta').value) || 0),
           phone: document.getElementById('editPhone').value.trim() || DEFAULT_CONFIG.phone,
           email: document.getElementById('editEmail').value.trim() || DEFAULT_CONFIG.email,
           instagram: document.getElementById('editInstagram').value.trim() || DEFAULT_CONFIG.instagram,
